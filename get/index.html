@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SonoPic — Télécharger l'app</title>
+<meta name="description" content="Téléchargez SonoPic : redirection automatique vers l'App Store, Google Play, ou le site selon votre appareil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFAF2">
+
+<!-- Mêmes balises de prévisualisation que index.html (og-image existant),
+     pour que le lien s'affiche correctement dans WhatsApp/Messages quand
+     ce lien /get est partagé directement plutôt que la page d'accueil. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SonoPic">
+<meta property="og:title" content="SonoPic — Give your pictures life">
+<meta property="og:description" content="Talk, point, share: comment a photo out loud and send it as a short video.">
+<meta property="og:url" content="https://sonopic.app/get">
+<meta property="og:image" content="https://sonopic.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SonoPic — Give your pictures life. Talk · Point · Share">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sonopic.app/assets/og-image.png">
+<link rel="icon" type="image/png" href="../assets/sonopic-icon-512.png">
+<link rel="apple-touch-icon" href="../assets/sonopic-icon-512.png">
+
+<style>
+  :root {
+    --papier: #F3EBDE;
+    --encre: #3B342C;
+    --doux: #6B6053;
+    --tomate: #CE3A20;
+    --blanc: #FFFAF2;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--papier); color: var(--encre);
+    font-family: Manrope, system-ui, sans-serif; text-align: center; padding: 24px;
+  }
+  .carte { max-width: 420px; }
+  p { color: var(--doux); font-size: 16px; line-height: 1.5; }
+  .liens { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  a.bouton {
+    display: block; padding: 14px 20px; border-radius: 12px;
+    background: var(--tomate); color: var(--blanc); text-decoration: none;
+    font-weight: 700; font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="carte">
+    <p>Redirection en cours…</p>
+    <!-- Texte de secours visible si JavaScript ne s'exécute pas — liens en
+         dur, dupliqués des constantes JS ci-dessous puisqu'un fichier
+         statique ne peut pas les lire. Le lien Google Play pointe vers le
+         site tant que PLAY_URL (plus bas) est vide ; les deux doivent être
+         mis à jour ensemble le jour où Google Play ouvre. -->
+    <noscript>
+      <div class="liens">
+        <a class="bouton" href="https://apps.apple.com/app/sonopic/id6805939239">App Store</a>
+        <a class="bouton" href="https://sonopic.app/">Google Play</a>
+      </div>
+    </noscript>
+  </div>
+
+<script>
+  // Constantes à modifier facilement.
+  // PLAY_URL reste vide tant que la fiche Google Play n'est pas publiée —
+  // Android est alors envoyé sur SITE_URL plutôt que sur une fiche Play
+  // Store inexistante. Mettre à jour PLAY_URL ICI et le lien de secours
+  // "Google Play" ci-dessus (noscript) en même temps, le jour du
+  // lancement Android.
+  const APPSTORE_URL = 'https://apps.apple.com/app/sonopic/id6805939239';
+  const PLAY_URL = '';
+  const SITE_URL = 'https://sonopic.app/';
+
+  const ua = navigator.userAgent || '';
+  const isAppleMobile = /iPhone|iPad|iPod/.test(ua);
+  const isAndroid = /Android/.test(ua);
+
+  let target = SITE_URL;
+  if (isAppleMobile) {
+    target = APPSTORE_URL;
+  } else if (isAndroid && PLAY_URL) {
+    target = PLAY_URL;
+  }
+  // Ordinateur, ou Android tant que PLAY_URL est vide : reste sur SITE_URL.
+
+  location.replace(target);
+</script>
+</body>
+</html>
